@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="8dp">
+
+        <Button android:id="@+id/scanBtn" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="SCAN" />
+
+        <Button android:id="@+id/savedBtn" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="সেভ করা" />
+
+        <Button android:id="@+id/exportBtn" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="CSV" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/status" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:paddingHorizontal="12dp"
+        android:paddingBottom="6dp" android:textSize="12sp" />
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipe" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1">
+
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler"
+                android:layout_width="match_parent" android:layout_height="match_parent" />
+
+            <TextView android:id="@+id/empty" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_gravity="center"
+                android:visibility="gone"
+                android:text="কোনো নেটওয়ার্ক নেই\nLocation চালু করে আবার চেষ্টা করুন" />
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>
