@@ -1,0 +1,10 @@
+override fun onResume() {
+    super.onResume()
+    ContextCompat.registerReceiver(
+        this, receiver,
+        IntentFilter(WifiManager.SCAN_RESULTS_AVAILABLE_ACTION),
+        ContextCompat.RECEIVER_NOT_EXPORTED
+    )
+    adapter.savedSsids = SavedStore.all(this).map { it.ssid }.toSet()
+    adapter.notifyDataSetChanged()
+}
