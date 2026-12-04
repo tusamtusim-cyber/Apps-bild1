@@ -1,0 +1,35 @@
+package com.venice.wifiaudit
+
+import android.content.Context
+
+data class Saved(val ssid: String, val password: String, val admin: String)
+
+object SavedStore {
+    private const val PREFS = "saved_nets"
+
+    fun all(ctx: Context): List<Saved> =
+        ctx.getSharedPreferences(PREFS, 0)
+            .getString("list", "")!!
+            .split("\n")
+            .filter { it.isNotBlank() }
+            .mapNotNull {
+                val p = it.split("|")
+                if (p.size >= 3) Saved(p[0], p[1], p[2]) else null
+            }
+
+    fun find(ctx: Context, ssid: String): Saved? = all(ctx).firstOrNull { it.ssid == ssid }
+
+    fun save(ctx: Context, s: Saved) {
+        val list = all(ctx).filterNot { it.ssid == s.ssid } + s
+        ctx.getSharedPreferences(PREFS, 0).edit()
+            .putString("list", list.joinToString("\n") { "${it.ssid}|${it.password}|${it.admin}" })
+            .apply()
+    }
+
+    fun remove(ctx: Context, ssid: String) {
+        val list = all(ctx).filterNot { it.ssid == ssid }
+        ctx.getSharedPreferences(PREFS, 0).edit()
+            .putString("list", list.joinToString("\n") { "${it.ssid}|${it.password}|${it.admin}" })
+            .apply()
+    }
+}
