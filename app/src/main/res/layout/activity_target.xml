@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="8dp">
+
+    <Button android:id="@+id/btnAuto" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="▶ অটো (ধাপ ১ → ২ → ৩)" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/btnPw" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="11sp" android:text="১. পাসওয়ার্ড" />
+
+        <Button android:id="@+id/btnWps" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="11sp" android:text="২. WPS" />
+
+        <Button android:id="@+id/btnAdmin" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="11sp" android:text="৩. অ্যাডমিন" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/copySsid" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="11sp" android:text="নাম কপি" />
+
+        <Button android:id="@+id/copyPw" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="11sp" android:text="পাসওয়ার্ড কপি" />
+
+        <Button android:id="@+id/copyAdmin" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="11sp" android:text="অ্যাডমিন কপি" />
+    </LinearLayout>
+
+    <Button android:id="@+id/btnSave" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="এই নেটওয়ার্ক সেভ করুন" />
+
+    <ScrollView android:id="@+id/scroll" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:background="#101010">
+
+        <TextView android:id="@+id/log" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:padding="8dp"
+            android:textSize="12sp" android:fontFamily="monospace"
+            android:textIsSelectable="true" android:textColor="#B8F0B8" />
+    </ScrollView>
+</LinearLayout>
