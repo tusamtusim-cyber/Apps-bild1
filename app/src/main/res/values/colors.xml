@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="critical">#D32F2F</color>
+    <color name="high">#F57C00</color>
+    <color name="medium">#FBC02D</color>
+    <color name="low">#388E3C</color>
+    <color name="safe">#00796B</color>
+</resources>
