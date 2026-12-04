@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="10dp">
+
+    <TextView android:id="@+id/tSsid" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <TextView android:id="@+id/tPw" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:textSize="12sp"
+        android:fontFamily="monospace" />
+
+    <TextView android:id="@+id/tAdmin" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:textSize="12sp"
+        android:fontFamily="monospace" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/cSsid" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="10sp" android:text="নাম" />
+
+        <Button android:id="@+id/cPw" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="10sp" android:text="পাস" />
+
+        <Button android:id="@+id/cAdmin" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="10sp" android:text="অ্যাডমিন" />
+
+        <Button android:id="@+id/cDel" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="10sp" android:text="মুছুন" />
+    </LinearLayout>
+</LinearLayout>
