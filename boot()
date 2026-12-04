@@ -1,0 +1,12 @@
+private fun boot() {
+    setContentView(R.layout.activity_main)
+
+    val svc = applicationContext.getSystemService(Context.WIFI_SERVICE)
+    if (svc == null) {
+        Toast.makeText(this, "এই ডিভাইসে WiFi সার্ভিস নেই", Toast.LENGTH_LONG).show()
+        finish(); return
+    }
+    wifiManager = svc as WifiManager
+
+    // ... বাকি সব আগের মতো
+}
